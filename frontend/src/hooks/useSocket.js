@@ -12,6 +12,7 @@ export function useSocket() {
   useEffect(() => {
     const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
     socket = io(SOCKET_URL, {
+      transports: ['websocket', 'polling'], // Prioritize websocket to bypass ngrok's HTTP warning
       extraHeaders: {
         'ngrok-skip-browser-warning': 'true'
       }

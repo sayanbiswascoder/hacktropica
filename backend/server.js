@@ -18,6 +18,7 @@ const io = new Server(httpServer, {
   cors: {
     origin: process.env.FRONTEND_ORIGIN || '*',
     methods: ['GET', 'POST'],
+    allowedHeaders: ['ngrok-skip-browser-warning'],
   },
 });
 
@@ -25,7 +26,10 @@ const io = new Server(httpServer, {
 app.set('io', io);
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning']
+}));
 app.use(express.json({ limit: '10mb' }));
 
 // Serve thumbnails statically
