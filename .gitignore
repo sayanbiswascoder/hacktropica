@@ -61,7 +61,6 @@ env/
 *.onnx
 yolov8*.pt
 weights/
-models/
 
 # Media & Temp Files
 outputs/
