@@ -11,7 +11,11 @@ export function useSocket() {
 
   useEffect(() => {
     const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
-    socket = io(SOCKET_URL);
+    socket = io(SOCKET_URL, {
+      extraHeaders: {
+        'ngrok-skip-browser-warning': 'true'
+      }
+    });
 
     socket.on('connect', () => {
       console.log('[socket] Connected:', socket.id);
